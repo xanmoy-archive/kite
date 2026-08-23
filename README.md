@@ -1,64 +1,222 @@
-# Kite
+<p align="center">
+  <img src="https://github.com/xanmoy/kite/blob/main/assets/icon.png" alt="Kite Logo" width="96">
+</p>
 
-A lightweight, open-source Kite client built with **Tauri 2, Rust, React, and TypeScript**.
+<h1 align="center">Kite</h1>
 
-Kite brings Gmail into a dedicated native application while keeping the familiar Gmail web experience.
+<p align="center">
+  <strong>A lightweight, open-source Google Workspace desktop client.</strong>
+</p>
 
-## ✨ Features
+<p align="center">
+  Built with Rust, Tauri 2, React, and TypeScript.
+</p>
 
-* 🖥️ Native desktop application
-* 📧 Full Gmail web experience
-* 🔐 Google authentication handled by Gmail
-* 💾 Persistent Gmail sessions
-* ⚡ Lightweight compared with Electron-based applications
-* 🦀 Rust-powered native backend
-* ⚛️ React + TypeScript frontend
-* 🐧 Linux support
-* 📦 RPM and DEB packages
-* 🔄 Automated GitHub Releases
-* 🎨 Custom application icon
+<p align="center">
+  <a href="https://github.com/xanmoy/kite/blob/main/LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT">
+  </a>
+  <a href="https://github.com/xanmoy/kite">
+    <img src="https://img.shields.io/badge/platform-Linux%20%7C%20Windows%20%7C%20macOS-111827.svg" alt="Platforms">
+  </a>
+  <a href="https://www.rust-lang.org/">
+    <img src="https://img.shields.io/badge/built%20with-Rust-orange.svg" alt="Built with Rust">
+  </a>
+  <a href="https://tauri.app/">
+    <img src="https://img.shields.io/badge/framework-Tauri%202-24c8db.svg" alt="Tauri 2">
+  </a>
+  <a href="https://react.dev/">
+    <img src="https://img.shields.io/badge/frontend-React-61dafb.svg" alt="React">
+  </a>
+</p>
 
-## 🛠️ Tech Stack
+<p align="center">
+  <a href="https://github.com/xanmoy/kite">GitHub</a>
+  ·
+  <a href="https://github.com/xanmoy/kite/releases">Releases</a>
+  ·
+  <a href="https://github.com/xanmoy/kite/issues">Issues</a>
+  ·
+  <a href="https://github.com/xanmoy/kite/discussions">Discussions</a>
+</p>
 
-| Technology                                    | Purpose                       |
-| --------------------------------------------- | ----------------------------- |
-| [Tauri 2](https://tauri.app/)                 | Desktop application framework |
-| [Rust](https://www.rust-lang.org/)            | Native application layer      |
-| [React](https://react.dev/)                   | Frontend                      |
-| [TypeScript](https://www.typescriptlang.org/) | Frontend language             |
-| [Vite](https://vite.dev/)                     | Frontend build tooling        |
-| WebKitGTK                                     | Linux WebView                 |
-| Gmail                                         | Email interface               |
+---
 
-## 📦 Installation
+## About
 
-### Fedora / RHEL
+**Kite** is a lightweight desktop client for Google Workspace, built with Rust and Tauri.
 
-Download the latest `.rpm` package from the project's GitHub Releases page and install it with:
+The project started as a simple Gmail desktop application. Instead of rebuilding Gmail's interface or shipping an entire Chromium browser like a traditional Electron application, Kite uses a native desktop shell around Google's existing web experience.
 
-```bash
-sudo dnf install ./Gmail-Desktop-*.rpm
+The long-term goal is to bring the Google Workspace experience into a unified desktop application.
+
+```text
+Kite
+│
+├── Mail
+├── Drive
+├── Docs
+├── Sheets
+├── Slides
+├── Calendar
+├── Meet
+├── Contacts
+└── Tasks
 ```
 
-### Debian / Ubuntu
+Kite currently focuses on Gmail, with additional Google Workspace services planned for future releases.
 
-Download the latest `.deb` package and install:
+---
+
+## Why Kite?
+
+Google Workspace works extremely well in a browser, but a dedicated desktop application can provide a better operating-system experience.
+
+Kite is designed to provide:
+
+- A dedicated desktop window
+- Persistent Google sessions
+- Native desktop integration
+- Lightweight application footprint
+- Cross-platform distribution
+- Native OS packaging
+- Future system tray integration
+- Future native notifications
+- A Rust-powered native layer
+
+Kite does **not** attempt to recreate Gmail's interface.
+
+Google continues to provide the actual Gmail experience, including:
+
+- Inbox
+- Compose
+- Search
+- Labels
+- Settings
+- Gmail sidebars
+- Google account switching
+- Google authentication
+
+Kite focuses on providing the desktop environment around those services.
+
+---
+
+## Features
+
+- Native desktop application
+- Gmail WebView
+- Persistent Gmail sessions
+- Google authentication through Gmail
+- Rust native backend
+- React + TypeScript frontend
+- Lightweight Tauri architecture
+- Custom Kite branding
+- Cross-platform architecture
+- Automated GitHub releases
+
+---
+
+## Supported Platforms
+
+Kite is being developed as a cross-platform desktop application.
+
+| Platform | Package | Status |
+|---|---|---|
+| Linux | RPM | Available |
+| Linux | DEB | Available |
+| Linux | Flatpak | In development |
+| Linux | Snap | Planned |
+| Windows | MSI | In development |
+| macOS | DMG | In development |
+
+### Linux
+
+#### Fedora / RHEL
 
 ```bash
-sudo apt install ./Gmail-Desktop-*.deb
+sudo dnf install ./Kite-*.rpm
 ```
 
-## 🚀 Development
+#### Debian / Ubuntu
+
+```bash
+sudo apt install ./Kite-*.deb
+```
+
+### Flatpak
+
+Kite's Flatpak application ID is:
+
+```text
+com.xanmoy.Kite
+```
+
+The Flatpak package is currently being prepared for Flathub.
+
+### Windows
+
+A native Windows MSI installer is planned through the automated GitHub Actions release pipeline.
+
+### macOS
+
+Native DMG packages are planned for:
+
+- Apple Silicon
+- Intel Macs
+
+---
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| [Tauri 2](https://tauri.app/) | Desktop application framework |
+| [Rust](https://www.rust-lang.org/) | Native application layer |
+| [React](https://react.dev/) | Frontend |
+| [TypeScript](https://www.typescriptlang.org/) | Frontend language |
+| [Vite](https://vite.dev/) | Frontend build tooling |
+| WebKitGTK | Linux WebView |
+
+---
+
+## Architecture
+
+```text
+                         Kite
+                          │
+                   ┌──────┴──────┐
+                   │   Tauri 2   │
+                   └──────┬──────┘
+                          │
+             ┌────────────┴────────────┐
+             │                         │
+          React                      Rust
+       TypeScript                Native Core
+             │                         │
+             └────────────┬────────────┘
+                          │
+                    Google Services
+                          │
+              ┌───────────┴───────────┐
+              │                       │
+           Gmail                   Workspace
+```
+
+The application is intentionally designed as a native desktop shell rather than a complete reimplementation of Google Workspace.
+
+---
+
+## Development
 
 ### Prerequisites
 
 You need:
 
-* Node.js
-* npm
-* Rust
-* Cargo
-* Tauri prerequisites for your operating system
+- Node.js
+- npm
+- Rust
+- Cargo
+- Tauri prerequisites for your operating system
 
 Clone the repository:
 
@@ -73,13 +231,15 @@ Install dependencies:
 npm install
 ```
 
-Start the development application:
+Run the development application:
 
 ```bash
 npm run tauri dev
 ```
 
-### Production Build
+---
+
+## Production Build
 
 Build the application:
 
@@ -87,168 +247,233 @@ Build the application:
 npm run tauri build
 ```
 
-Build only Linux RPM and DEB packages:
+### Linux RPM and DEB
 
 ```bash
 npm run tauri build -- --bundles deb,rpm
 ```
 
-Generated packages can be found under:
+Generated packages:
 
 ```text
 src-tauri/target/release/bundle/
+
 ├── deb/
-├── rpm/
-└── ...
+│   └── Kite_*.deb
+│
+└── rpm/
+    └── Kite-*.rpm
 ```
 
-## 🏗️ Architecture
+---
+
+## Flatpak Development
+
+Kite includes a Flatpak manifest:
 
 ```text
-                 Kite
-                       │
-                ┌──────┴──────┐
-                │    Tauri    │
-                │      2      │
-                └──────┬──────┘
-                       │
-              ┌────────┴────────┐
-              │                 │
-           React              Rust
-        TypeScript          Native Core
-              │                 │
-              └────────┬────────┘
-                       │
-                 Gmail WebView
-                       │
-                       ▼
-                mail.google.com
+flatpak/com.xanmoy.Kite.yml
 ```
 
-Kite intentionally does **not** recreate Gmail's interface.
+Build locally with:
 
-Gmail continues to provide:
+```bash
+flatpak-builder --user --install --force-clean \
+  build-dir \
+  flatpak/com.xanmoy.Kite.yml
+```
 
-* Inbox
-* Compose
-* Search
-* Labels
-* Settings
-* Gmail sidebars
-* Google account switching
-* Google authentication
+Run:
 
-The desktop application focuses on providing the native desktop experience around Gmail.
+```bash
+flatpak run com.xanmoy.Kite
+```
 
-## 🔄 Automated Releases
+---
 
-Releases are built automatically using GitHub Actions.
+## Automated Releases
 
-Creating and pushing a version tag:
+Kite uses GitHub Actions to automate cross-platform releases.
+
+A version tag triggers the release pipeline:
 
 ```bash
 git tag v0.1.0
 git push origin v0.1.0
 ```
 
-triggers the release workflow.
-
-GitHub Actions builds:
+The release pipeline is designed to build:
 
 ```text
 Kite
-├── .rpm
-└── .deb
+│
+├── Linux
+│   ├── RPM
+│   ├── DEB
+│   ├── Flatpak
+│   └── Snap
+│
+├── Windows
+│   └── MSI
+│
+└── macOS
+    ├── DMG (Apple Silicon)
+    └── DMG (Intel)
 ```
 
-and attaches the resulting packages to the GitHub Release automatically.
+The generated packages are attached automatically to the corresponding GitHub Release.
 
-## 🗺️ Roadmap
+---
+
+## Roadmap
 
 ### Desktop Integration
 
-* [ ] System tray
-* [ ] Minimize to tray
-* [ ] Native notifications
-* [ ] Launch on startup
-* [ ] Global keyboard shortcuts
-* [ ] Remember window position and size
-* [ ] Native external-link handling
+- [ ] System tray
+- [ ] Minimize to tray
+- [ ] Native notifications
+- [ ] Launch on startup
+- [ ] Global keyboard shortcuts
+- [ ] Remember window position and size
+- [ ] Native external-link handling
 
-### Gmail Integration
+### Google Workspace
 
-* [ ] Improved account handling
-* [ ] Multiple isolated Gmail sessions
-* [ ] Multiple Gmail windows
-* [ ] Quick compose shortcut
-* [ ] Notification → email navigation
+- [ ] Improved account handling
+- [ ] Multiple isolated Gmail sessions
+- [ ] Multiple Gmail windows
+- [ ] Quick compose shortcut
+- [ ] Google Drive
+- [ ] Google Docs
+- [ ] Google Sheets
+- [ ] Google Slides
+- [ ] Google Calendar
+- [ ] Google Meet
+- [ ] Google Contacts
+- [ ] Google Tasks
 
 ### Distribution
 
-* [x] Fedora RPM
-* [x] Debian DEB
-* [ ] AppImage
-* [ ] Flatpak
-* [ ] Snap
-* [ ] Windows installer
-* [ ] macOS DMG
+- [x] Fedora RPM
+- [x] Debian DEB
+- [ ] Flathub
+- [ ] Snap Store
+- [ ] Windows MSI
+- [ ] macOS DMG
+- [ ] macOS Apple Silicon
+- [ ] macOS Intel
 
-## 🤝 Contributing
+---
+
+## The Story
+
+Kite started with a simple question:
+
+> Why build a Gmail desktop application with Electron when it could be built with Rust?
+
+That question led to Tauri.
+
+What started as a small experiment became a real desktop application with:
+
+```text
+Idea
+  ↓
+Tauri project
+  ↓
+React + TypeScript
+  ↓
+Rust native layer
+  ↓
+Gmail WebView
+  ↓
+Persistent sessions
+  ↓
+Native application identity
+  ↓
+Custom Kite branding
+  ↓
+RPM + DEB
+  ↓
+Flatpak
+  ↓
+Cross-platform release pipeline
+```
+
+The first version was called **Gmail Desktop**.
+
+As the project evolved, the vision became much larger than Gmail.
+
+The name **Kite** represents that direction: one lightweight desktop application that can eventually bring the Google Workspace ecosystem together.
+
+---
+
+## Contributing
 
 Contributions are welcome.
 
-1. Fork the repository.
-2. Create a branch:
+Fork the repository:
+
+```bash
+git clone https://github.com/xanmoy/kite.git
+cd kite
+```
+
+Create a branch:
 
 ```bash
 git checkout -b feature/my-feature
 ```
 
-3. Make your changes.
-4. Test the application:
+Make your changes and test them:
 
 ```bash
 npm run tauri dev
 ```
 
-5. Commit your changes:
+Commit:
 
 ```bash
 git commit -m "feat: add my feature"
 ```
 
-6. Push your branch:
+Push:
 
 ```bash
 git push origin feature/my-feature
 ```
 
-7. Open a Pull Request.
-
-## 📄 License
-
-This project is open source.
-
-See the repository license for the terms under which the project can be used, modified, and distributed.
-
-## ⚠️ Disclaimer
-
-Kite is an independent open-source project and is **not affiliated with, sponsored by, or endorsed by Google LLC**.
-
-Gmail and Google are trademarks of Google LLC.
-
-The application uses Gmail's existing web interface and does not attempt to reproduce or impersonate Google's branding or authentication system.
-
-## ⭐ Support the Project
-
-If you find Kite useful, consider:
-
-* ⭐ Starring the repository
-* 🐛 Reporting bugs
-* 💡 Suggesting features
-* 🔧 Contributing code
-* 📢 Sharing the project
+Then open a Pull Request.
 
 ---
 
-**Built with Rust 🦀 + Tauri ⚡ + React ⚛️**
+## License
+
+This project is open source.
+
+See [LICENSE](LICENSE) for the license and distribution terms.
+
+---
+
+## Disclaimer
+
+Kite is an independent open-source project and is **not affiliated with, sponsored by, or endorsed by Google LLC**.
+
+Google, Gmail, Google Drive, Google Docs, Google Sheets, Google Slides, Google Calendar, Google Meet, Google Contacts, and Google Tasks are trademarks of Google LLC.
+
+Kite uses Google's existing web services and does not attempt to impersonate Google's authentication system.
+
+---
+
+## Support the Project
+
+If you find Kite useful:
+
+- Star the repository
+- Report bugs
+- Suggest features
+- Contribute code
+- Share the project
+
+<p align="center">
+  <strong>Built with Rust and Tauri.</strong>
+</p>
