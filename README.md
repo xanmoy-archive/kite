@@ -1,8 +1,8 @@
-# Gmail Desktop
+# Kite
 
-A lightweight, open-source Gmail desktop client built with **Tauri 2, Rust, React, and TypeScript**.
+A lightweight, open-source Kite client built with **Tauri 2, Rust, React, and TypeScript**.
 
-Gmail Desktop brings Gmail into a dedicated native application while keeping the familiar Gmail web experience.
+Kite brings Gmail into a dedicated native application while keeping the familiar Gmail web experience.
 
 ## ✨ Features
 
@@ -63,8 +63,8 @@ You need:
 Clone the repository:
 
 ```bash
-git clone https://github.com/Xanmoy/gmail.git
-cd gmail
+git clone https://github.com/xanmoy/kite.git
+cd kite
 ```
 
 Install dependencies:
@@ -105,7 +105,7 @@ src-tauri/target/release/bundle/
 ## 🏗️ Architecture
 
 ```text
-                 Gmail Desktop
+                 Kite
                        │
                 ┌──────┴──────┐
                 │    Tauri    │
@@ -125,7 +125,7 @@ src-tauri/target/release/bundle/
                 mail.google.com
 ```
 
-Gmail Desktop intentionally does **not** recreate Gmail's interface.
+Kite intentionally does **not** recreate Gmail's interface.
 
 Gmail continues to provide:
 
@@ -156,7 +156,7 @@ triggers the release workflow.
 GitHub Actions builds:
 
 ```text
-Gmail Desktop
+Kite
 ├── .rpm
 └── .deb
 ```
@@ -233,7 +233,7 @@ See the repository license for the terms under which the project can be used, mo
 
 ## ⚠️ Disclaimer
 
-Gmail Desktop is an independent open-source project and is **not affiliated with, sponsored by, or endorsed by Google LLC**.
+Kite is an independent open-source project and is **not affiliated with, sponsored by, or endorsed by Google LLC**.
 
 Gmail and Google are trademarks of Google LLC.
 
@@ -241,7 +241,7 @@ The application uses Gmail's existing web interface and does not attempt to repr
 
 ## ⭐ Support the Project
 
-If you find Gmail Desktop useful, consider:
+If you find Kite useful, consider:
 
 * ⭐ Starring the repository
 * 🐛 Reporting bugs

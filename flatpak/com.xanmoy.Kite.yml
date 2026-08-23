@@ -1,0 +1,25 @@
+app-id: com.xanmoy.Kite
+runtime: org.gnome.Platform
+runtime-version: "50"
+sdk: org.gnome.Sdk
+
+command: kite
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=dri
+  - --share=network
+
+modules:
+  - name: kite
+    buildsystem: simple
+
+    build-commands:
+      - install -Dm755 kite /app/bin/kite
+
+    sources:
+      - type: file
+        path: ../src-tauri/target/release/kite

@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Gmail Desktop",
+  "productName": "Kite",
   "version": "0.1.0",
-  "identifier": "com.xanmoy.gmail",
+  "identifier": "com.xanmoy.kite",
 
   "build": {
     "beforeDevCommand": "npm run dev",
@@ -15,7 +15,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Gmail Desktop",
+        "title": "Kite",
         "width": 1400,
         "height": 900,
         "minWidth": 900,
