@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/xanmoy/kite/blob/main/assets/icon.png" alt="Kite Logo" width="96">
+  <img src="https://github.com/xanmoy/kite/blob/main/icon.png" alt="Kite Logo" width="96">
 </p>
 
 <h1 align="center">Kite</h1>
