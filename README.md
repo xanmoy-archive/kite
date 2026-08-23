@@ -5,7 +5,7 @@
 <h1 align="center">Kite</h1>
 
 <p align="center">
-  <strong>A lightweight, open-source Google Workspace desktop client.</strong>
+  <strong>Kite for Gmail - A lightweight Gmail desktop client built with Rust and Tauri.</strong>
 </p>
 
 <p align="center">
