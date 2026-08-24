@@ -1,6 +1,6 @@
 name: kite-desktop
 base: core22
-version: '0.2.5'
+version: '0.2.6'
 
 summary: A lightweight Gmail desktop client
 
