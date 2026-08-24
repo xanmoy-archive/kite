@@ -19,7 +19,15 @@ modules:
 
     build-commands:
       - install -Dm755 kite /app/bin/kite
+      - install -Dm644 com.xanmoy.Kite.desktop /app/share/applications/com.xanmoy.Kite.desktop
+      - install -Dm644 icon.png /app/share/icons/hicolor/128x128/apps/com.xanmoy.Kite.png
 
     sources:
       - type: file
         path: ../src-tauri/target/release/kite
+
+      - type: file
+        path: com.xanmoy.Kite.desktop
+
+      - type: file
+        path: ../src-tauri/icons/icon.png

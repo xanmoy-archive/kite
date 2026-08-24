@@ -1,0 +1,49 @@
+name: kite-desktop
+base: core22
+version: '0.2.4'
+
+summary: A lightweight Gmail desktop client
+
+description: |
+  Kite is a lightweight, open-source Gmail desktop client built
+  with Rust, Tauri 2, React, and TypeScript.
+
+  Kite provides a dedicated desktop experience for Gmail while
+  keeping the familiar Gmail web interface.
+
+grade: stable
+confinement: strict
+
+title: Kite
+website: https://github.com/xanmoy/kite
+source-code: https://github.com/xanmoy/kite
+issues: https://github.com/xanmoy/kite/issues
+
+icon: snap/local/icon.png
+
+apps:
+  kite:
+    command: usr/bin/kite
+    desktop: usr/share/applications/kite.desktop
+    extensions:
+      - gnome
+    plugs:
+      - network
+      - network-bind
+      - desktop
+      - desktop-legacy
+      - wayland
+      - x11
+      - opengl
+      - audio-playback
+      - home
+      - removable-media
+
+parts:
+  kite:
+    plugin: dump
+    source: snap/local
+    organize:
+      kite: usr/bin/kite
+      kite.desktop: usr/share/applications/kite.desktop
+      icon.png: usr/share/icons/hicolor/128x128/apps/kite.png

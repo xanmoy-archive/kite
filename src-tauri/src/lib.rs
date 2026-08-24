@@ -13,7 +13,7 @@ pub fn run() {
                     .expect("main window not found");
 
                 window
-                    .navigate("https://mail.google.com".parse().unwrap())
+                    .navigate("https://mail.google.com/mail/u/0/".parse().unwrap())
                     .expect("failed to navigate to Gmail");
             }
 

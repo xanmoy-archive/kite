@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Kite
+Comment=A lightweight Gmail desktop client
+Exec=kite
+Icon=com.xanmoy.Kite
+Terminal=false
+Type=Application
+Categories=Network;Email;
+StartupWMClass=kite
