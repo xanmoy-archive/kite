@@ -119,6 +119,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        continue-on-error: false
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -145,6 +146,52 @@ jobs:
           path: src-tauri/target/x86_64-apple-darwin/release/bundle/dmg/*.dmg
           if-no-files-found: error
 
+  cloudsmith:
+    name: Publish Linux packages to Cloudsmith
+    needs:
+      - linux
+
+    runs-on: ubuntu-22.04
+
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - name: Download Linux packages
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-packages
+          path: packages
+
+      - name: Show Linux packages
+        run: |
+          echo "Packages:"
+          find packages -type f -print
+
+      - name: Set up Cloudsmith CLI with OIDC
+        uses: cloudsmith-io/cloudsmith-cli-action@v3
+        with:
+          oidc-namespace: xanmoy
+          oidc-service-slug: kite-github-actions
+          verify-auth: true
+
+      - name: Publish DEB to Cloudsmith
+        run: |
+          for package in packages/deb/*.deb; do
+            cloudsmith push deb \
+              xanmoy/kite/any-distro/any-version \
+              "$package"
+          done
+
+      - name: Publish RPM to Cloudsmith
+        run: |
+          for package in packages/rpm/*.rpm; do
+            cloudsmith push rpm \
+              xanmoy/kite/any-distro/any-version \
+              "$package"
+          done
+
   release:
     name: Create GitHub Release
     needs:
@@ -152,7 +199,12 @@ jobs:
       - windows
       - macos-arm64
       - macos-intel
+      - cloudsmith
+
     runs-on: ubuntu-22.04
+
+    permissions:
+      contents: write
 
     steps:
       - name: Download all artifacts
